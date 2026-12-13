@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TinyGPT · Karthik Uppari</title>
+    <meta
+      name="description"
+      content="Run a small two-layer transformer in this browser. Inspect byte-pair tokenization, attention and the next-token distribution."
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a href="https://karthikuppari.vercel.app/#lab">← Karthik Uppari</a
+      ><span id="status" role="status">Loading weights…</span
+      ><a href="https://github.com/karthik1122-code/tinygpt">Source ↗</a>
+    </header>
+    <main>
+      <section class="hero">
+        <h1>TinyGPT<span>.</span></h1>
+        <p>
+          A pocket-sized transformer for writing weather poems. Watch how each
+          word changes the next prediction.
+        </p>
+      </section>
+      <section class="lab">
+        <div class="left">
+          <label for="prompt">01 / Seed text</label>
+          <textarea id="prompt" rows="2" maxlength="250" spellcheck="false">
+the signal</textarea>
+          <div class="controls">
+            <button class="primary" id="generate" disabled>
+              Generate 24 tokens ↗
+            </button>
+            <button id="step" disabled>+1 token</button>
+            <button id="reset">Reset</button>
+          </div>
+          <div class="temp">
+            <label for="heat">Temperature</label
+            ><input
+              id="heat"
+              type="range"
+              min="0.2"
+              max="1.6"
+              value="0.8"
+              step="0.1"
+            /><output for="heat" id="heatOut">0.8</output>
+          </div>
+          <div class="sample" aria-live="polite">
+            <span id="prefix"></span
+            ><span id="tail">Generated text will appear here.</span>
+          </div>
+        </div>
+        <div class="right">
+          <h2>02 / Most likely next tokens</h2>
+          <div id="probabilities"></div>
+          <p>
+            Choose a row to steer the poem. Temperature adjusts how evenly
+            probability spreads across the vocabulary.
+          </p>
+        </div>
+      </section>
+      <section class="trace">
+        <h2>03 / Attention · final layer</h2>
+        <p id="count"></p>
+        <div id="tokens"></div>
+        <output id="tokenInfo"></output>
+        <p>
+          Brighter indigo means more attention from the latest position. Tap or
+          hover over a token for its ID and weight. The first ↵ is a start
+          marker. Spaces appear as ·
+        </p>
+      </section>
+      <section class="stats">
+        <h2>04 / Tokenizer comparison</h2>
+        <p>
+          Same seed text, three vocabulary sizes. The smaller tokenizers use
+          prefixes of the learned merge list. Only the full vocabulary feeds the
+          transformer.
+        </p>
+        <div id="compare"></div>
+      </section>
+      <section class="stats">
+        <h2>05 / Training record</h2>
+        <dl id="facts"></dl>
+        <h2>Batch loss · nats per token</h2>
+        <div id="loss"></div>
+        <p>
+          One training batch sampled every 100 steps. Select any bar to inspect
+          its exact value.
+        </p>
+        <output id="reading"></output>
+        <p>
+          Trained on 6,000 synthetic lines and evaluated on 400 unseen
+          combinations from the same grammar. The score measures this small
+          experiment only. Unfamiliar prompts can break the pattern.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
