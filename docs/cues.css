@@ -1,0 +1,75 @@
+button[data-sound] {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  color: #171715;
+  background: transparent;
+  border: 1px solid #14141423;
+  cursor: pointer;
+}
+button[data-sound][hidden] {
+  display: none;
+}
+button[data-sound]:is(:hover, :focus-visible) {
+  color: #2536f6; background: #eeeef8;
+}
+button[data-sound] svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+[data-sound][aria-pressed="true"] .off,
+[data-sound][aria-pressed="false"] .on {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-sound]:hover .on {
+    animation: ping 0.5s ease both;
+  }
+  @keyframes ping {
+    from {
+      opacity: 0;
+      transform: translateX(-3px);
+    }
+  }
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: exit-page 0.42s both;
+  }
+  ::view-transition-new(root) {
+    animation: enter-page 0.63s cubic-bezier(0.76, 0, 0.24, 1) both;
+  }
+  @keyframes exit-page {
+    to {
+      opacity: 0.3;
+      transform: translateY(-5%);
+    }
+  }
+  @keyframes enter-page {
+    from {
+      clip-path: inset(100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  body > main :is(h1, h2) {
+    animation: lab-title 0.7s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+  }
+  @keyframes lab-title {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+}

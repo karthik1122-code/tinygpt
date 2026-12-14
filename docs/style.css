@@ -1,10 +1,10 @@
 :root {
-  background: #0e0e10;
-  color: #f3efe6;
-  --line: #33333b;
-  --blue: #8e99ff;
+  background: #fdfcf8;
+  color: #141412;
+  --line: rgba(20,20,18,.15);
+  --blue: #161613;
   --mono: 12px/1.5 ui-monospace, Menlo, monospace;
-  color-scheme: dark;
+  color-scheme: light;
   font:
     16px/1.45 Helvetica,
     Arial,
@@ -54,7 +54,7 @@ dd {
   color: var(--blue);
 }
 #status {
-  color: #7cf2a6;
+  color: #161613;
 }
 .hero {
   padding: 5vw 0;
@@ -74,7 +74,7 @@ h1 {
   letter-spacing: -0.087em;
 }
 p {
-  color: #b5b5c0;
+  color: #5d5e5b;
   max-width: 71ch;
   margin-top: 18px;
 }
@@ -106,7 +106,7 @@ p {
 }
 label,
 h2 {
-  color: #dad9e0;
+  color: #141412;
 }
 textarea {
   display: block;
@@ -130,7 +130,7 @@ button {
   text-transform: inherit;
   cursor: pointer;
   border: none;
-  border-bottom: 1px solid #575764;
+  border-bottom: 1px solid #5d5e5b;
   background: none;
   color: inherit;
   min-height: 44px;
@@ -140,20 +140,20 @@ button:disabled {
   opacity: 0.5;
 }
 button:hover {
-  color: #7cf2a6;
+  color: #161613;
 }
 .primary {
-  background: #4c5bff;
+  background: #2536F6;
   color: white;
   padding: 0 14px;
   border: none;
 }
 .primary:hover {
-  background: #7cf2a6;
-  color: #0e0e10;
+  background: #161613;
+  color: white;
 }
 :focus-visible {
-  outline: 2px solid #7cf2a6;
+  outline: 2px solid #161613;
   outline-offset: 3px;
 }
 .controls {
@@ -202,15 +202,15 @@ input {
 }
 .track {
   flex: 1;
-  background: #1f1f25;
+  background: #e9e8e2;
 }
 .track i {
   height: 12px;
   display: block;
-  background: #8e99ff;
+  background: #2536F6;
 }
 .choice:hover i {
-  background: #7cf2a6;
+  background: #161613;
 }
 #tokens {
   display: flex;
@@ -286,18 +286,18 @@ dd {
   margin: 20px 0;
 }
 #loss button {
-  background: #8e99ff;
+  background: #2536F6;
   flex: 1;
   min-height: 2px;
   border: 0;
 }
 #loss button:hover,
 #loss button:focus {
-  background: #7cf2a6;
+  background: #161613;
 }
 #reading {
   font: var(--mono);
-  color: #7cf2a6;
+  color: #161613;
 }
 #compare {
   max-width: 70ch;
@@ -315,9 +315,18 @@ dd {
 #tokenInfo {
   display: block;
   margin-top: 12px;
-  color: #7cf2a6;
+  color: #161613;
   font: var(--mono);
 }
 #tokens span {
   cursor: help;
 }
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./instrument-serif-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+body h1 { font:400 clamp(72px,12vw,170px)/1.1 "Instrument Serif",serif; letter-spacing:-.03em; text-transform:none }
+body h1 span { color:#2536f6 }
+header { border-bottom:1px solid var(--line) }
+body h2 {font-family:"Instrument Serif",serif; font-weight:400; font-size:clamp(32px,4vw,54px); letter-spacing:-.02em }
