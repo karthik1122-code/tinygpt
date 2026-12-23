@@ -1,113 +1,40 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <link rel="stylesheet" href="./motion.css"/>
-  <link rel="stylesheet" href="./cues.css"/><script src="./cues.js" defer></script>
-  <meta charset="utf-8" />
-
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>TinyGPT · Karthik Uppari</title>
-    <meta
-      name="description"
-      content="Run a small two-layer transformer in this browser. Inspect byte-pair tokenization, attention and the next-token distribution."
-    />
-    <link rel="stylesheet" href="./style.css" />
-    <script type="module" src="./app.mjs"></script>
-  </head>
-  <body>
-    <header>
-      <a href="https://karthikuppari.vercel.app/#lab">← Karthik Uppari</a
-      ><span id="status" role="status">Loading weights…</span
-      ><a href="https://github.com/karthik1122-code/tinygpt">Source ↗</a>
-    <button type="button" hidden data-sound="" aria-label="Enable sound">
-<svg viewBox="0 0 20 20" aria-hidden="true">
-<path d="M2 8h3l5-5v14l-5-5H2z"/>
-<path class="on" d="M13 7q3 3 0 6M15 4q6 6 0 12"/>
-<path class="off" d="M13 8l5 5m0-5-5 5"/>
-</svg></button></header>
-    <main>
-      <section class="hero">
-        <h1>TinyGPT<span>.</span></h1>
-        <p>
-          A pocket-sized transformer for writing weather poems. Watch how each
-          word changes the next prediction.
-        </p>
-      </section>
-      <section class="lab">
-        <div class="left">
-          <label for="prompt">01 / Seed text</label>
-          <textarea id="prompt" rows="2" maxlength="250" spellcheck="false">
-the signal</textarea>
-          <div class="controls">
-            <button class="primary" id="generate" disabled>
-              Generate 24 tokens ↗
-            </button>
-            <button id="step" disabled>+1 token</button>
-            <button id="reset">Reset</button>
-          </div>
-          <div class="temp">
-            <label for="heat">Temperature</label
-            ><input
-              id="heat"
-              type="range"
-              min="0.2"
-              max="1.6"
-              value="0.8"
-              step="0.1"
-            /><output for="heat" id="heatOut">0.8</output>
-          </div>
-          <div class="sample" aria-live="polite">
-            <span id="prefix"></span
-            ><span id="tail">Generated text will appear here.</span>
-          </div>
-        </div>
-        <div class="right">
-          <h2>02 / Most likely next tokens</h2>
-          <div id="probabilities"></div>
-          <p>
-            Choose a row to steer the poem. Temperature adjusts how evenly
-            probability spreads across the vocabulary.
-          </p>
-        </div>
-      </section>
-      <section class="trace">
-        <h2>03 / Attention · final layer</h2>
-        <p id="count"></p>
-        <div id="tokens"></div>
-        <output id="tokenInfo"></output>
-        <p>
-          Brighter cobalt means more attention from the latest position. Tap or
-          hover over a token for its ID and weight. The first ↵ is a start
-          marker. Spaces appear as ·
-        </p>
-      </section>
-      <section class="stats">
-        <h2>04 / Tokenizer comparison</h2>
-        <p>
-          Same seed text, three vocabulary sizes. The smaller tokenizers use
-          prefixes of the learned merge list. Only the full vocabulary feeds the
-          transformer.
-        </p>
-        <div id="compare"></div>
-      </section>
-      <section class="stats">
-        <h2>05 / Training record</h2>
-        <dl id="facts"></dl>
-        <h2>Batch loss · nats per token</h2>
-        <div id="loss"></div>
-        <p>
-          One training batch sampled every 100 steps. Select any bar to inspect
-          its exact value.
-        </p>
-        <output id="reading"></output>
-        <p>
-          Trained on 6,000 synthetic lines and evaluated on 400 unseen
-          combinations from the same grammar. The score measures this small
-          experiment only. Unfamiliar prompts can break the pattern.
-        </p>
-      </section>
-    </main>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
-  <script src="./motion.js"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyGPT: write the weather, one word at a time</title>
+<meta name="description" content="A language model small enough to see whole. It runs in this page and writes one-line weather poems with you.">
+<meta property="og:title" content="TinyGPT: write the weather, one word at a time">
+<meta property="og:description" content="A language model small enough to see whole, running in your browser.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Instrument+Serif:ital@1&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#write">Skip to the poem</a>
+<main>
+<canvas id="air" aria-hidden="true"></canvas>
+<section class="sky" id="sky" data-sky="">
+  <header class="nav"><a class="logo" href="./"><img src="icon.svg" width="28" height="28" alt="">TinyGPT</a><nav aria-label="Main"><a href="#whole">The model</a><a href="#skies">100 skies</a><a href="https://github.com/karthik1122-code/tinygpt#readme">Docs</a></nav><a class="btn sm" href="https://github.com/karthik1122-code/tinygpt">Source code</a></header>
+  <div class="say"><h1>Write the <em>weather</em>, <br>one word at a time</h1><p data-first>A tiny language model, running right here in your browser. It offers the next word, you choose, and the sky follows.</p></div>
+  <div class="glass" id="write" data-first>
+    <p class="line" id="line" aria-live="polite"></p>
+    <p class="hd" id="ask">Loading the model</p>
+    <div class="next" id="next"></div>
+    <div class="tools"><button class="btn white" id="finish" type="button" disabled>Finish it for me</button><button class="btn clear" id="fresh" type="button" disabled>New line</button><label class="heat" for="heat"><span>Calm</span><input id="heat" type="range" min="0.2" max="1.6" step="0.1" value="0.8" aria-label="How wild the choices are"><span>Wild</span></label>
+      <form id="own"><label class="sr" for="seed">Start with your own words</label><input id="seed" maxlength="60" placeholder="Or start with your own words" autocomplete="off" spellcheck="false"><button type="submit" aria-label="Start from these words"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.500 5l5 5-5 5"/></svg></button></form></div>
+  </div>
+</section>
+<section class="whole" id="whole" data-sky="dusk"><div><h2>This square is the <em>whole</em> model</h2><p>One pixel for each number it learned, 224 by 224. That’s 50,176 in total. Big chatbots have billions.</p><p class="read" id="read">Point at the square to read a number.</p></div><div class="pic"><canvas id="weights" width="224" height="224" role="img" aria-label="All 50,176 weights as pixels. Blue is below zero, pink is above."></canvas></div></section>
+<section class="skies" id="skies" data-sky="midnight"><div class="top"><h2>Ask for a <em>hundred</em> skies</h2><p id="tally">It learned from 6,000 short lines. Does it copy them, or make up its own? Let it write 100 and count.</p><button class="btn blue" id="hundred" type="button" disabled>Write 100 lines</button></div><div class="grid" id="grid"></div><p class="peek" id="peek"></p></section>
+<section class="bits" data-sky="dawn"><div><h2>It reads in <em>pieces</em></h2><p>Common chunks became single pieces while it trained. Weather words stay whole. Your name probably won’t.</p></div><div class="cut"><label class="sr" for="text">Any text</label><input id="text" value="the moon hangs over Hyderabad" maxlength="60" autocomplete="off" spellcheck="false"><p id="pieces" aria-live="polite"></p><p class="count" id="count"></p></div></section>
+<section class="end" data-sky="sunrise"><h2>Small enough to <em>understand</em></h2><p>It only knows one kind of sentence and sounds lost outside it. But you can read every line of it in an afternoon: a tokenizer, two layers and a training loop.</p><div class="last"><a class="btn white" href="https://github.com/karthik1122-code/tinygpt">Read the code</a><button class="btn clear" id="copy" type="button"><code>git clone https://github.com/karthik1122-code/tinygpt</code></button></div>
+<footer><span>Built by <a href="https://karthikuppari.vercel.app/">Karthik Uppari</a></span><span>The browser version is checked against the PyTorch original.</span></footer></section>
+</main>
+<script type="module" src="site.js"></script>
+</body>
 </html>

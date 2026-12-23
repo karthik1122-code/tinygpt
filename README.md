@@ -2,9 +2,9 @@
 
 [Run the browser experiment](https://karthikuppari.vercel.app/labs/tinygpt/)
 
-Write a seed like `the signal`, sample a weather poem, or pick the next token yourself. The browser shows the next-token distribution, final-layer attention, and how the same input compresses at three vocabulary sizes. Generation runs locally in plain JavaScript. The page sends no prompts to a server.
+Pick the next word from what the model offers, or let it finish the line, and the sky follows the words. The page also draws all 50,176 weights as one 224 × 224 picture, writes 100 lines and counts how many fall outside the data, and shows how any text is cut into tokens. The dots under a line show final-layer attention. Everything runs locally in plain JavaScript. The page sends nothing to a server.
 
-**Included checkpoint** — 50,176 parameters, 512 byte-BPE vocabulary entries, 0.3550 bits per byte on the 400 held-out synthetic lines. Twelve tests include a PyTorch / JavaScript logits comparison.
+**Included checkpoint** — 50,176 parameters, 512 byte-BPE vocabulary entries, 0.3550 bits per byte on the 400 held-out synthetic lines. Twelve tests include a PyTorch / JavaScript logits comparison, and `node --test site.test.mjs` covers the page's own helpers.
 
 ## Reproduce
 
@@ -39,4 +39,4 @@ This checkpoint measures a small synthetic grammar. The validation examples shar
 
 ## Hosting
 
-Serve the entire `docs/` directory over HTTP, including `model.json`. The page uses only relative asset paths and works on GitHub Pages in the repository subdirectory.
+Serve the entire `docs/` directory over HTTP, including `model.json`. Page motion is [Motion](https://motion.dev) (MIT, bundled). The page uses only relative asset paths and works on GitHub Pages in the repository subdirectory.
