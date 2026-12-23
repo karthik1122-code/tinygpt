@@ -5,15 +5,16 @@ export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EASE = [.22, 1, .36, 1];
 const below = el => el.getBoundingClientRect().top > innerHeight * .92;
 
-/** Splits a headline into words that rise out of a soft blur, in reading order. */
+/** Every word tries two others first, the way the model weighs up what comes next. */
+const TRY = ['the', 'slow', 'rain', 'river', 'over', 'light', 'cold', 'wind', 'at', 'dusk'];
 function headline(el, delay = 0) {
   const words = [];
   const walk = node => [...node.childNodes].forEach(n => {
-    if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.data.split(/(\s+)/).forEach(t => { if (!t.trim()) { if (t) f.append(' '); return; } const s = document.createElement('span'); s.className = 'w'; s.textContent = t; words.push(s); f.append(s); }); n.replaceWith(f); }
+    if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.data.split(/(\s+)/).forEach(t => { if (!t.trim()) { if (t) f.append(' '); return; } const s = document.createElement('span'); s.className = 'w'; s.style.display = 'inline-block'; s.textContent = t; words.push(s); f.append(s); }); n.replaceWith(f); }
     else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
   });
   walk(el);
-  animate(words, { opacity: [0, 1], y: ['.5em', 0], filter: ['blur(10px)', 'blur(0px)'] }, { duration: .9, delay: stagger(.055, { startDelay: delay }), ease: EASE });
+  words.forEach((w, i) => { const t = w.textContent, a = document.createElement('span'); w.style.cssText += ';position:relative;vertical-align:top'; a.setAttribute('aria-hidden', 'true'); a.style.cssText = 'position:absolute;left:0;top:0;white-space:nowrap;opacity:.55'; const b = document.createElement('span'); b.textContent = t; b.style.opacity = 0; w.replaceChildren(b, a); let n = 0; const at = (delay + i * .12) * 1000, tick = () => { if (n < 2) { a.textContent = TRY[(i * 3 + n++ * 4) % TRY.length]; animate(a, { y: ['.35em', 0], opacity: [0, .5] }, { duration: .13 }); setTimeout(tick, 150); } else { a.remove(); b.style.opacity = 1; animate(b, { y: ['.35em', 0], opacity: [0, 1] }, { duration: .45, ease: EASE }).finished.then(() => { w.textContent = t; }); } }; setTimeout(tick, at); });
 }
 
 export function reveal() {
