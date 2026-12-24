@@ -22,3 +22,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;wi
 @media (max-width:900px){.whole,.bits{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(10,minmax(0,1fr))}#own{margin-left:0;flex:1 1 100%}}
 @media (max-width:640px){.nav nav{display:none}.nav .btn{margin-left:auto}.glass{border-radius:26px}.next button{font-size:17px;padding:0 13px;min-height:44px}.next button:nth-child(n+9){display:none}.tools .btn{flex:1 1 40%}.heat{flex:1 1 100%;justify-content:center}.heat input{flex:1}.say{margin-block:0}h1 br{display:none}.whole,.skies,.bits{min-height:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* Big windows get a bigger page, not wider margins. */
+:root{--z:1}@media(min-width:1600px) and (min-height:820px){:root{--z:1.14}}@media(min-width:1840px) and (min-height:900px){:root{--z:1.24}}@media(min-width:2300px) and (min-height:1150px){:root{--z:1.55}}
+@media(min-width:1600px){.nav,.say,.glass,.whole,.skies,.bits,.end{zoom:var(--z)}.whole,.skies,.bits{min-height:calc(92svh/var(--z))}.end{min-height:calc(100svh/var(--z))}.sky{min-height:100svh}}
